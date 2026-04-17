@@ -1,0 +1,12 @@
+kind: Pod
+apiVersion: v1
+metadata:
+  name: testpod
+  annotations: 
+    description: "we are going to create owr first testpod"
+spec:
+  containers:
+    - name: c00
+      image: ubuntu
+      command: ["/bin/bash", "-c" , "while true; do echo Hello Ronit Chauhan ; sleep 5; done"]
+  restartPolicy: Never # Default to Always

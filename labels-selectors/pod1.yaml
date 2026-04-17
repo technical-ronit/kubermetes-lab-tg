@@ -1,0 +1,15 @@
+kind: Pod
+apiVersion: v1
+metadata: 
+  name: chandigarh-pod
+  annotations:
+    description: This Lab is to learn  labels and selectors
+  labels:
+    env: development
+    class: pods
+    love: devops
+spec:
+  containers:
+    - name: c00
+      image: ubuntu
+      command: ["/bin/bash","-c","while true; do echo Hello-Label-selector; sleep 5; done"]

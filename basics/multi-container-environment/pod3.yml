@@ -1,0 +1,18 @@
+kind: Pod
+apiVersion: v1
+metadata: 
+  name: testpod
+  annotations:
+    description: We are going to create multi containers
+
+spec:
+  containers:
+    - name: c00
+      image: ubuntu
+      command: ["/bin/bash", "-c" , "while true; do echo Hello Ronit ; sleep 5; done "]
+    - name: c01
+      image: centos:7
+      command: ["/bin/bash", "-c" , "while true; do echo Hello Chauhan ; sleep 5; done "]
+
+
+  restartPolicy: Never #deafult to always

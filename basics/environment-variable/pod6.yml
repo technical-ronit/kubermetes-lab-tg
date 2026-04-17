@@ -1,0 +1,25 @@
+kind: Pod
+apiVersion: v1
+metadata:
+  name: environment
+  annotations:
+    description: we are going to create three pods using environment variable 
+spec:
+  containers:
+    - name: c00
+      image: ubuntu
+      command: ["/bin/bash", "-c" , "while true; do echo hello ronit in container 0 ; sleep 5; done"]
+      env:
+        - name: MYNAME
+          value: Ronit 
+        - name: Class
+          value: "15"
+    - name: c01
+      image: centos:7
+      command: ["/bin/bash", "-c" , "while true; do echo hello rohit in container1 ; sleep 5; done"]
+    - name: c02
+      image: nginx
+      command: ["/bin/bash", "-c" , "while true; do echo hello babu in container3 ; sleep 5; done"]
+
+
+

@@ -1,0 +1,13 @@
+kind: Pod
+apiVersion: v1
+metadata:
+  name: portpod7
+  annotations:
+    description: To Expose ports in pod
+spec:
+  containers:
+    - name: c00
+      image: httpd
+      ports:
+        - containerPort: 80
+      #command: ["/bin/bash","-c","while true; do echo Hello Conatiner Port ; sleep 10 ; done"]
