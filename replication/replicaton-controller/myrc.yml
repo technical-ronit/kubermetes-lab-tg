@@ -1,0 +1,18 @@
+kind: ReplicationController
+apiVersion: v1
+metadata:
+  name: myreplica
+spec:
+  replicas: 5
+  selector:
+      myname: ronit
+  template:
+    metadata:
+      name: testpod6
+      labels:
+        myname: ronit
+    spec:
+      containers:
+      - name : coo
+        image: ubuntu
+        command: ["/bin/bash", "-c" , "while true ; do echo Ronit ; sleep 5; done"]
